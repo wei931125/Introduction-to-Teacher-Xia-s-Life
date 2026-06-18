@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&family=Zhi+Mang+Xing&display=swap');
+
+@font-face {
+    font-family: '京華老宋體';
+    src: url('京華老宋體.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: '京華老宋體';
+    src: url('京華老宋體.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: '標楷體';
+    src: url('標楷體.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* 使用視窗相對單位以支援全螢幕（100%）佈局 */
+    --portrait-top: 22vh;
+    --portrait-height: 55vh;
+    --page-height: 100vh;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: "Noto Serif TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: #f5e2c2;
+    color: #3f2d22;
+    overflow: auto; /* 允許必要時垂直滾動 */
+}
+
+#page {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    padding-top: 4vh;
+    padding-bottom: 12vh;
+    margin: 0;
+}
+
+.bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.92), transparent 40%), linear-gradient(180deg, #f6e4cb 0%, #e7d0b7 100%);
+    z-index: 0;
+}
+
+#headline {
+    font-family: '京華老宋體', 'TW-Kai', '標楷體', serif;
+    font-size: clamp(3.2rem, 6.6vw, 8rem);
+    height: auto;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: #602a1f;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.12);
+    position: relative; /* allow z-index to put title above bg/image */
+    z-index: 10;
+    white-space: nowrap;
+    margin: 5vh 0 0 6vw;
+}
+
+#subtitle {
+    display: inline-block;
+    /* 讓底色剛好包覆文字 */
+    width: fit-content;
+    padding: 0.8rem 5rem;
+    background: rgba(140, 97, 68, 0.12);
+    border-radius: 1.6rem;
+    font-family: '京華老宋體', 'TW-Kai', '標楷體', serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    color: #4a2f23;
+    z-index: 2;
+    margin-bottom: 2rem;
+    flex: 0 0 auto;
+    margin-left: 1.5rem;
+}
+
+.portrait-wrapper {
+    position: relative;
+    width: 26vw;
+    min-width: 260px;
+    max-width: 400px;
+    aspect-ratio: 3 / 4;
+    z-index: 2;
+    margin-top: 15vh;
+    margin-left: -3vw;
+}
+
+.portrait-shadow {
+    position: absolute;
+    /* 定位於照片的左下角偏移作裝飾 */
+    top: 2vh;
+    left: 2vw;
+    width: calc(100% - 2vw);
+    height: calc(100% - 2vh);
+    background: rgba(120, 72, 42, 0.22);
+    border-radius: 24px;
+    filter: blur(2px);
+    z-index: 1;
+}
+
+.portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 2.5vh 6vh rgba(0, 0, 0, 0.18);
+    z-index: 3;
+    display: block;
+}
+
+.content-box {
+    width: 100%;
+    max-width: 920px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    letter-spacing: 0.05em;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    z-index: 2;
+    overflow: visible;
+    /* 取消額外左側內縮，使用右側安全距離避免文字被裁切 */
+    padding-left: 3vw;
+    padding-right: 5vw;
+    margin-left: 0;
+    box-sizing: border-box;
+    font-family:'標楷體', 'TW-Kai', serif;
+}
+
+.main-container {
+    display: flex;
+    gap: 2.5vw;
+    padding: 0 4vw;
+    margin-left: 6vw;
+    align-items: flex-start;
+}
+
+/* push the main content down so headline has breathing room */
+.main-container {
+    margin-top: 10vh;
+}
+
+.image-container {
+    flex: 0 0 26vw;
+    display: block;
+}
+
+.text-container {
+    flex: 1;
+    min-width: 0; /* allow flex child to shrink and wrap content */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Small screens: stack portrait above content */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+        gap: 3vh;
+        padding: 0 4vw;
+    }
+    .image-container {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .portrait-wrapper {
+        width: 100%;
+        height: 48vh;
+    }
+    #headline {
+        margin-left: 4vw;
+        margin-right: 4vw;
+    }
+}
+
+/* Removed page-wide transform to allow manual alignment with headline */
+
+.content-box p {
+    margin: 0 0 1.5rem;
+    font-size: 21px;
+    /* 更適合長文閱讀的明體/楷體字型清單 */
+    font-family: "Noto Serif TC", "TW-Kai", "標楷體", serif;
+    /* 深色文字對比米色背景以提升可讀性 */
+    color: #3f2d22;
+    /* 讓段落左右對齊，呈現方塊排版感 */
+    text-align: justify;
+    /* 加大行距與段落下方間距，增加留白 */
+    line-height: 2;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    /* 防止長字串或連續英文超出容器 */
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.content-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Removed dynamic .title-moved rules to enforce static layout */
